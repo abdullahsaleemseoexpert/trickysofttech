@@ -95,6 +95,9 @@
     host.className = 'zipw';
     host.dataset.mode = ctx.mode;
     var anchor, where = ctx.where;
+    // a page can choose its own spot for the widget with a [data-zipw-slot] element
+    var slot = document.querySelector('[data-zipw-slot]');
+    if (slot) { slot.appendChild(host); return host; }
     if (where === 'sub') {
       var h1 = document.querySelector('h1');
       var sec = h1 && h1.closest('section');

@@ -32,6 +32,7 @@
   // generate_lead event only when the server confirms the submission worked.
   function leadSource(subject) {
     var s = String(subject || '').toLowerCase();
+    if (s.indexOf('free audit request') > -1) return 'industry_form';
     if (s.indexOf('site popup') > -1) return 'strategy_popup';
     if (s.indexOf('offer') > -1) return 'offer_popup';
     if (s.indexOf('chat lead') > -1) return 'chat';
@@ -92,6 +93,7 @@
     var href = a.getAttribute('href') || '';
     var loc = where(a);
     var text = clean(a.textContent, 50);
+    if (href === '#audit-form') { send('cta_click', { cta_text: text, cta_destination: 'audit_form', link_location: loc }); return; }
     if (/^mailto:/i.test(href)) { send('click_email', { link_location: loc, link_text: text }); return; }
     if (/^tel:/i.test(href)) { send('click_phone', { link_location: loc, link_text: text }); return; }
     var u;
