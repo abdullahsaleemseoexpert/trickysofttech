@@ -49,7 +49,7 @@
   if (offerRunning()) {
     window.TST_OFFER = OFFER;
     var os = document.createElement('script');
-    os.src = ASSETS + 'thanksgiving-offer.js?v=2';
+    os.src = ASSETS + 'thanksgiving-offer.js?v=3';
     os.defer = true;
     document.head.appendChild(os);
   }
