@@ -1,5 +1,5 @@
 /* =============================================================================
-   Tricky Soft Tech — Thanksgiving Day offer: top slider bar + offer popup
+   Tricky Soft Tech — Christmas offer (Full Marketing Package, flat $500): top slider bar + offer popup
    -----------------------------------------------------------------------------
    Loaded on demand by assets/strategy-popup.js, which owns the offer settings
    (window.TST_OFFER) and only loads this file while the offer is running.
@@ -19,9 +19,9 @@
   var endMs = new Date(O.end).getTime();
   if (!(Date.now() < endMs)) return;
 
-  var BAR_KEY = 'tst_offer_bar';          // sessionStorage: bar closed this session
-  var POP_SESSION = 'tst_offer_pop';      // sessionStorage: popup already handled this session
-  var POP_SNOOZE = 'tst_offer_pop_ts';    // localStorage: last time popup was closed
+  var BAR_KEY = 'tst_offer2_bar';          // sessionStorage: bar closed this session
+  var POP_SESSION = 'tst_offer2_pop';      // sessionStorage: popup already handled this session
+  var POP_SNOOZE = 'tst_offer2_pop_ts';    // localStorage: last time popup was closed
   var SNOOZE_MS = 24 * 60 * 60 * 1000;
   var POP_DELAY = 6000;
   var SLIDE_MS = 4800;
@@ -100,7 +100,7 @@
       '#tst-of-body{padding:22px 26px 24px}',
       '.tst-of-price{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:0 0 4px}',
       '.tst-of-now{font-family:Sora,sans-serif;font-weight:800;font-size:46px;line-height:1;letter-spacing:-0.03em;color:var(--text-primary,#14141F)}',
-      '.tst-of-was{font-size:20px;font-weight:600;color:var(--text-muted,#6B6F8C);text-decoration:line-through;padding-bottom:6px}',
+      '.tst-of-flat{font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:0.07em;text-transform:uppercase;color:var(--text-secondary,#55597A);padding-bottom:9px}',
       '.tst-of-note{font-size:13px;color:var(--text-secondary,#55597A);margin:0 0 16px}',
       '.tst-of-stack{list-style:none;margin:0 0 18px;padding:0;border:1px solid var(--border-default,rgba(15,15,35,0.10));border-radius:14px;overflow:hidden}',
       '.tst-of-stack li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;font-size:14px;color:var(--text-primary,#14141F)}',
@@ -133,14 +133,14 @@
     if (sget(BAR_KEY) || document.getElementById('tst-of-bar')) return;
     injectStyles();
     var data = [
-      { tag: 'Thanksgiving Offer', full: 'Google Business Profile Optimization from <b>$149</b> (regular $349)', short: 'GBP Optimization from <b>$149</b> (was $349)', cta: 'Claim offer' },
-      { tag: 'Free Bonus', full: '<b>AI Optimization Service FREE</b>: a $600 value for just <b>$149</b>', short: '<b>FREE AI Optimization</b> included: $600 value for <b>$149</b>', cta: 'See what you get' },
+      { tag: 'Christmas Offer', full: 'Full Marketing Package for a flat <b>$500</b>: new website + first month of SEO + GBP optimization', short: 'Full Marketing Package: flat <b>$500</b>', cta: 'Claim offer' },
+      { tag: 'What\'s Included', full: '<b>New conversion-focused website</b>, first month of <b>website SEO</b>, and first month of <b>Google Business Profile optimization</b>', short: 'New website + first month SEO + GBP optimization', cta: 'See what you get' },
       { tag: 'Limited Time', full: 'This offer ends <b>' + O.endLabel + '</b>. Claim yours today', short: 'Offer ends <b>' + O.endLabel + '</b>. Claim yours', cta: 'Claim offer' }
     ];
     bar = document.createElement('div');
     bar.id = 'tst-of-bar';
     bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', 'Thanksgiving Day offer');
+    bar.setAttribute('aria-label', 'Christmas offer');
     var track = document.createElement('div');
     track.id = 'tst-of-track';
     data.forEach(function (d, i) {
@@ -210,17 +210,18 @@
     dialog.innerHTML = [
       '<div id="tst-of-head">',
         '<button type="button" id="tst-of-close" aria-label="Close offer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>',
-        '<span class="tst-of-eyebrow">Thanksgiving Day Offer &middot; Limited Time</span>',
-        '<h2 id="tst-of-title">Google Business Profile Optimization from $149</h2>',
-        '<p id="tst-of-sub">Get our Google Business Profile Optimization and a free AI Optimization Service together, for one low price.</p>',
+        '<span class="tst-of-eyebrow">Christmas Offer &middot; Limited Time</span>',
+        '<h2 id="tst-of-title">Full Marketing Package: one flat price, $500</h2>',
+        '<p id="tst-of-sub">Get a new conversion-focused website, plus your first month of website SEO and Google Business Profile optimization, all for one flat price.</p>',
       '</div>',
       '<div id="tst-of-body">',
-        '<div class="tst-of-price"><span class="tst-of-now">$149</span><span class="tst-of-was" aria-label="Regular price $349"><span aria-hidden="true">$349</span></span></div>',
-        '<p class="tst-of-note">Regular price $349 for Google Business Profile Optimization.</p>',
+        '<div class="tst-of-price"><span class="tst-of-now">$500</span><span class="tst-of-flat">flat price</span></div>',
+        '<p class="tst-of-note">Covers the first month of website SEO and Google Business Profile optimization.</p>',
         '<ul class="tst-of-stack">',
-          '<li><span>Google Business Profile Optimization</span><span class="tst-of-val">$349 value</span></li>',
-          '<li><span>AI Optimization Service</span><span class="tst-of-free">Free</span></li>',
-          '<li class="tst-of-total"><span>Total value $600</span><span>You pay $149</span></li>',
+          '<li><span>New conversion-focused website</span><span class="tst-of-free">Included</span></li>',
+          '<li><span>First month of website SEO</span><span class="tst-of-free">Included</span></li>',
+          '<li><span>First month of Google Business Profile optimization</span><span class="tst-of-free">Included</span></li>',
+          '<li class="tst-of-total"><span>Total: one flat price</span><span>You pay $500</span></li>',
         '</ul>',
         '<button type="button" id="tst-of-cta">Claim this offer <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>',
         '<button type="button" id="tst-of-later">Maybe later</button>',
@@ -235,8 +236,8 @@
       closePopup(true);
       if (typeof window.tstOpenStrategy === 'function') {
         window.tstOpenStrategy({
-          subject: 'Thanksgiving Offer: GBP Optimization $149 + free AI Optimization | Tricky Soft Tech',
-          message: 'I would like to claim the Thanksgiving offer: Google Business Profile Optimization for $149 with the AI Optimization Service included free.'
+          subject: 'Christmas Offer: Full Marketing Package $500 (website + first month SEO + GBP optimization) | Tricky Soft Tech',
+          message: 'I would like to claim the Christmas offer: the Full Marketing Package for $500 (new conversion-focused website, first month of website SEO, and first month of Google Business Profile optimization).'
         });
       } else {
         location.href = (O.contactHref || '/contact');
